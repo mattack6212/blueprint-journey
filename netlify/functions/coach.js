@@ -26,15 +26,17 @@ try {
   console.error('Failed to load coach-system-prompt.md:', err);
 }
 
-// CORS headers — adjust origin to your domain in production.
+// CORS headers — only the site itself may call Coach from a browser.
+const SITE_ORIGIN = process.env.URL || 'https://learn.foundationfinancial.community';
 const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Origin': SITE_ORIGIN,
+  'Vary': 'Origin',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Content-Type': 'application/json'
 };
 
-exports.handler = async (event) => {
+exports.handler = async (event, context) => {
   // Handle CORS preflight.
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 204, headers: CORS_HEADERS, body: '' };
@@ -46,6 +48,19 @@ exports.handler = async (event) => {
       statusCode: 405,
       headers: CORS_HEADERS,
       body: JSON.stringify({ error: 'Method not allowed' })
+    };
+  }
+
+  // Members only. Netlify checks the Identity login token sent in the
+  // Authorization header and fills in clientContext.user when it is valid.
+  const user = context && context.clientContext && context.clientContext.user;
+  if (!user) {
+    return {
+      statusCode: 401,
+      headers: CORS_HEADERS,
+      body: JSON.stringify({
+        error: 'Coach is for Blueprint Journey members. Please log in to chat with Coach.'
+      })
     };
   }
 
@@ -99,14 +114,21 @@ exports.handler = async (event) => {
 
   // Sanity-check message shape and length.
   for (const m of messages) {
-    if (!m.role || !m.content) {
+    if ((m.role !== 'user' && m.role !== 'assistant') || !m.content) {
       return {
         statusCode: 400,
         headers: CORS_HEADERS,
         body: JSON.stringify({ error: 'Each message needs role and content' })
       };
     }
-    if (typeof m.content === 'string' && m.content.length > 4000) {
+    if (typeof m.content !== 'string') {
+      return {
+        statusCode: 400,
+        headers: CORS_HEADERS,
+        body: JSON.stringify({ error: 'Each message must be text' })
+      };
+    }
+    if (m.content.length > 4000) {
       return {
         statusCode: 400,
         headers: CORS_HEADERS,

@@ -64,6 +64,23 @@
     return null;
   }
 
+  // Where to go after login: the page the member asked for, if it is on this site
+  function getNextPath() {
+    var match = window.location.search.match(/[?&]next=([^&]+)/);
+    if (!match) return null;
+    var next;
+    try { next = decodeURIComponent(match[1]); } catch (e) { return null; }
+    if (next.charAt(0) !== '/' || next.charAt(1) === '/' || next.indexOf('\\') !== -1) return null;
+    if (next.indexOf('/login') === 0) return null;
+    return next;
+  }
+
+  // Refresh the login token so the server-side lock (nf_jwt cookie) stays valid
+  function refreshToken(user, force) {
+    if (!user || typeof user.jwt !== 'function') return Promise.resolve(null);
+    return user.jwt(!!force).catch(function () { return null; });
+  }
+
   // Initialize auth — handles invite tokens, gates protected pages
   function initAuth() {
     var pathname = window.location.pathname;
@@ -86,6 +103,33 @@
     // Calling init() again injects a second iframe and double-fires all events,
     // causing the overlay iframe to block the page with display:block !important.
 
+    var gateDone = false;
+    function runGate() {
+      if (gateDone) return;
+      gateDone = true;
+      if (isPublicPath(pathname)) return;
+      // Small delay to allow session to fully restore from localStorage
+      // before making redirect decisions. Prevents race condition loop.
+      setTimeout(function () {
+        var currentUser = netlifyIdentity.currentUser();
+        if (!currentUser) {
+          window.location.href = '/login.html?next=' + encodeURIComponent(pathname + window.location.search);
+        } else if (!hasAcceptedDisclaimer() && pathname !== '/agreement.html') {
+          window.location.href = '/agreement.html';
+        } else {
+          refreshToken(currentUser, false);
+          renderUserInfo();
+        }
+      }, 300);
+    }
+
+    // The widget can finish starting before this script listens for 'init',
+    // so the gate never ran. Run it on 'init', or after a short wait if
+    // 'init' already happened.
+    if (!inviteToken) {
+      setTimeout(runGate, 1000);
+    }
+
     netlifyIdentity.on('init', function (user) {
       if (inviteToken) {
         // Widget has processed and stripped the token from the URL.
@@ -99,26 +143,16 @@
       }
 
       // No invite token — handle page gating
-      if (!isPublicPath(pathname)) {
-        // Small delay to allow session to fully restore from localStorage
-        // before making redirect decisions. Prevents race condition loop.
-        setTimeout(function () {
-          var currentUser = netlifyIdentity.currentUser();
-          if (!currentUser) {
-            window.location.href = '/login.html';
-          } else if (!hasAcceptedDisclaimer() && pathname !== '/agreement.html') {
-            window.location.href = '/agreement.html';
-          } else {
-            renderUserInfo();
-          }
-        }, 300);
-      }
+      runGate();
     });
 
-    netlifyIdentity.on('login', function () {
+    netlifyIdentity.on('login', function (user) {
       netlifyIdentity.close();
       if (hasAcceptedDisclaimer()) {
-        window.location.href = '/dashboard.html';
+        var next = getNextPath() || '/dashboard.html';
+        refreshToken(user, true).then(function () {
+          window.location.href = next;
+        });
       } else {
         window.location.href = '/agreement.html';
       }
@@ -159,16 +193,28 @@
 
     if (typeof netlifyIdentity === 'undefined') return;
 
-    netlifyIdentity.on('init', function () {
+    var loginCheckDone = false;
+    function sendLoggedInMemberOn() {
+      if (loginCheckDone) return;
+      loginCheckDone = true;
       // Delay matches the protected-page gating pattern — gives the widget
       // time to fully restore session from localStorage before deciding.
       setTimeout(function () {
         var currentUser = netlifyIdentity.currentUser();
-        if (currentUser) {
-          window.location.href = '/dashboard.html';
-        }
+        if (!currentUser) return;
+        // Guard against a redirect loop if the server keeps refusing the login.
+        var lastTry = Number(sessionStorage.getItem('ff_login_redirect') || 0);
+        if (Date.now() - lastTry < 15000) return;
+        sessionStorage.setItem('ff_login_redirect', String(Date.now()));
+        // A fresh token renews the login cookie the server checks.
+        refreshToken(currentUser, true).then(function (token) {
+          if (token) window.location.href = getNextPath() || '/dashboard.html';
+        });
       }, 300);
-    });
+    }
+
+    netlifyIdentity.on('init', sendLoggedInMemberOn);
+    setTimeout(sendLoggedInMemberOn, 1000);
   }
 
   // Logout handler (called from dashboard nav)

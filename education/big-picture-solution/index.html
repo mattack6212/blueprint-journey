@@ -639,9 +639,14 @@
     const typingEl = showTyping();
 
     try {
+      // Send the member's login token; Coach only answers logged-in members.
+      const ffUser = (window.netlifyIdentity && window.netlifyIdentity.currentUser()) || null;
+      const ffToken = ffUser ? await ffUser.jwt().catch(() => null) : null;
+      const ffHeaders = { 'Content-Type': 'application/json' };
+      if (ffToken) ffHeaders.Authorization = 'Bearer ' + ffToken;
       const response = await fetch('/.netlify/functions/coach', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: ffHeaders,
         body: JSON.stringify({ messages: conversation })
       });
 
