@@ -51,7 +51,7 @@ This depends on your stage in the journey.
 
 Essential expenses means the things you have to pay no matter what — rent or mortgage, utilities, food, insurance, transportation. Not streaming services. Not eating out. Just the must-pay.
 
-Here is something most financial advice gets wrong: for a Blueprint student, your essential expenses are actually lower than for a typical person — because Route is already covering some of your bills through portfolio income. Working Savings only needs to backstop the gap. The number you need is smaller than you might think.
+Here is something most financial advice gets wrong: for a Blueprint student, your essential expenses can end up lower than for a typical person. Once Route opens and starts covering some of your bills through portfolio income, Working Savings only needs to backstop the gap. Until then, size it on your full essential expenses.
 
 
 **How to Build Them: The Monthly Commitment Framework**
@@ -74,9 +74,9 @@ Your Monthly Commitment is the money you put in every month. Here is how to spli
 
     Blueprint Portfolio       100%
     Quick Savings             Already funded
-    Working Savings           Grows on its own from dividends
+    Working Savings           At its stage target (add more when you move up a stage)
 
-This is the elegant part. Once you have built it, the system maintains it. You do not have to keep contributing forever. Working Savings sits inside the portfolio earning monthly dividends. As your portfolio grows, Working Savings grows with it.
+Once Working Savings reaches the target for your stage, you can stop adding to it and send your whole Monthly Commitment to the Blueprint Portfolio. Its dividends go to Transfer to pay down margin, so it does not grow on its own. When you move up a stage, or after you use it in an emergency, add to it again until it reaches the new target.
 
 
 **Two Principles for Choosing Within the Ranges**

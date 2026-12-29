@@ -172,7 +172,7 @@ The principle: enough to cover one bad day (one car repair + one urgent care vis
 
 **Both funded:**
 - Blueprint Portfolio: 100%
-- Working Savings grows on its own from dividends
+- Working Savings: 0% once it reaches the target for their stage (its dividends go to Transfer, so it does not grow on its own; add to it again when they move up a stage or after using it)
 
 **Two principles for choosing within ranges:**
 1. The faster you want to feel safe, the more you weight toward savings
