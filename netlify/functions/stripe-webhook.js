@@ -42,10 +42,15 @@ exports.handler = async function (event, context) {
   }
 
   // Only invite for Blueprint Journey enrollments — skip donations and other products
-  const BLUEPRINT_PRODUCT_ID = 'prod_URxo1O32yytUAP';
+  // Every Stripe product that counts as a Blueprint Journey enrollment.
+  // Add the product behind a new payment link here (for example the
+  // "pay what you choose" link), or the buyer won't get an invite.
+  const BLUEPRINT_PRODUCT_IDS = [
+    'prod_URxo1O32yytUAP' // original $49.99 enrollment
+  ];
   const lineItems = await stripe.checkout.sessions.listLineItems(session.id, { limit: 10 });
   const isBlueprintPurchase = lineItems.data.some(
-    (line) => line.price && line.price.product === BLUEPRINT_PRODUCT_ID
+    (line) => line.price && BLUEPRINT_PRODUCT_IDS.includes(line.price.product)
   );
 
   if (!isBlueprintPurchase) {

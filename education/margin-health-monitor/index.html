@@ -156,7 +156,7 @@
               <div class="mhm-signal__row mhm-signal__row--green">
                 <span class="mhm-signal__light"></span>
                 <div>
-                  <strong>Normal Conditions &rarr; 60% utilization</strong>
+                  <strong>Strong Market &rarr; 60% utilization</strong>
                   <p>Green light. Markets are running well, volatility is manageable. Deploy your EARN system at full capacity. This is where the most compounding happens.</p>
                 </div>
               </div>
@@ -170,7 +170,7 @@
               <div class="mhm-signal__row mhm-signal__row--red">
                 <span class="mhm-signal__light"></span>
                 <div>
-                  <strong>Uncertain &rarr; 40% utilization</strong>
+                  <strong>Defensive &rarr; 40% utilization</strong>
                   <p>Red light. Sharp declines or systemic stress. Dial all the way back. Maximum buffer. The EARN system shifts to preservation mode — still active, but conservative.</p>
                 </div>
               </div>
@@ -194,7 +194,7 @@
 
         <div class="edu-takeaway">
           <h4>Key Takeaway</h4>
-          <p>Check <a href="https://x.com/marketsign39815" target="_blank" rel="noopener" style="color: var(--edu-copper);">@marketsign39815</a> before every Money Date. Normal = 60%, Caution = 50%, Uncertain = 40%. This is the one input you actively decide each month. The 40-60% range keeps you deployed enough to grow and protected enough to hold through volatility.</p>
+          <p>Check <a href="https://x.com/marketsign39815" target="_blank" rel="noopener" style="color: var(--edu-copper);">@marketsign39815</a> before every Money Date. Strong market = 60%, Caution = 50%, Defensive = 40%. This is the one input you actively decide each month. The 40-60% range keeps you deployed enough to grow and protected enough to hold through volatility.</p>
         </div>
       </div>
     </section>
@@ -224,8 +224,8 @@
             <p>Your portfolio value includes everything inside your Blueprint pie:</p>
             <ul>
               <li><strong>Your contributed capital</strong> — every dollar you have deposited and invested through your Monthly Commitment</li>
-              <li><strong>Margin capital</strong> — borrowed funds that have been invested into the pie through Rule 2</li>
-              <li><strong>Reinvested dividends</strong> — every dividend that swept to Sweep and got invested back through Rule 2</li>
+              <li><strong>Margin capital</strong> — borrowed funds that have been invested into the pie through Rule 3</li>
+              <li><strong>Reinvested dividends</strong> — every dividend that swept to Transfer and got invested back through Rule 3</li>
               <li><strong>Market appreciation (or depreciation)</strong> — unrealized gains or losses on your holdings</li>
             </ul>
             <p>This is important: portfolio value reflects both your money and borrowed money working together. That is the EARN system — your capital and margin capital combined, generating income on the full balance.</p>
@@ -233,11 +233,11 @@
             <h3>How Portfolio Value Grows Over Time</h3>
             <p>Portfolio value grows through three engines:</p>
             <ol>
-              <li><strong>Monthly Contributions</strong> — your recurring deposit through Income Hub &rarr; Sweep &rarr; Blueprint pie. Every contribution adds to the base.</li>
-              <li><strong>Dividend reinvestment</strong> — every dividend that sweeps back through Rule 2 and gets invested. This is compounding in action.</li>
+              <li><strong>Monthly Contributions</strong> — your recurring deposit through Money In &rarr; Transfer &rarr; Blueprint pie. Every contribution adds to the base.</li>
+              <li><strong>Dividend reinvestment</strong> — every dividend that sweeps back through Transfer and gets invested by Rule 3. This is compounding in action.</li>
               <li><strong>Margin deployment</strong> — each time you redeploy margin on your Money Date, you are putting more capital to work in the pie. More capital deployed = more income generated = faster compounding.</li>
             </ol>
-            <p>On rough months portfolio value may decline due to market prices dropping. This is normal. Your Foundation Holdings (65% of the pie) are designed for stability. The contributions and dividends flowing in during a dip buy more shares at lower prices — Building the Base when it costs less.</p>
+            <p>On rough months portfolio value may decline due to market prices dropping. This is normal. Your Foundation Holdings (60% of the pie) are designed for stability. The contributions and dividends flowing in during a dip buy more shares at lower prices — Building the Base when it costs less.</p>
 
             <h3>Why Accuracy Matters</h3>
             <p>Portfolio value is the foundation of almost every calculation in the Margin Health Monitor. DTA (Debt to Asset), margin utilization, recommended adjustment — they all depend on an accurate portfolio value. Always use the current number from M1, not last month's number or a rough estimate.</p>
@@ -270,7 +270,7 @@
 
             <h3>What Yield Means in the Blueprint</h3>
             <p>Yield is the annual percentage rate at which your Blueprint Portfolio generates income through dividends and distributions. A 12% yield on a $50,000 portfolio means the portfolio generates approximately $6,000 per year — or about $500 per month — in passive income.</p>
-            <p>This income is what powers your EARN system. It covers your margin cost (tracked by DSCR), it flows through Sweep via Rule 2 to pay down margin, and it compounds by reinvesting back into the pie. Yield is the heartbeat of the whole machine.</p>
+            <p>This income is what powers your EARN system. It covers your margin cost (tracked by DSCR), it flows through Transfer via Rule 2 to pay down margin, and it compounds by reinvesting back into the pie. Yield is the heartbeat of the whole machine.</p>
 
             <h3>How to Find Your Yield in M1</h3>
             <p>In M1 Finance, navigate to your Blueprint Portfolio. Go to <strong>Performance &rarr; View Benchmarks</strong>. Your trailing dividend yield is displayed there.</p>
@@ -289,8 +289,8 @@
             <p>On your Money Date, if yield has changed meaningfully from last month, recalculate before entering it. The DSCR calculation depends on an accurate yield.</p>
 
             <h3>Foundation vs. Accelerator Yield</h3>
-            <p>Your Foundation Holdings (65%) typically generate steady, credit-driven income — senior loans, CLOs. Their yield tends to be consistent month to month.</p>
-            <p>Your Accelerator Holdings (35%) often generate higher but more variable income — covered call strategies, equity-linked premiums. Their yield can fluctuate with market volatility.</p>
+            <p>Your Foundation Holdings (60%) typically generate steady, credit-driven income — senior loans, CLOs. Their yield tends to be consistent month to month.</p>
+            <p>Your Accelerator Holdings (40%) often generate higher but more variable income — covered call strategies, equity-linked premiums. Their yield can fluctuate with market volatility.</p>
             <p>The blended yield across both is what you enter in the tool. Over time, as Foundation Holdings compound, the overall yield stabilizes because the majority of your portfolio is in the steady bucket.</p>
           </div>
         </div>
@@ -431,10 +431,11 @@
             <h3>Priority 6 — Recommended Margin Adjustment</h3>
             <p>This is your execution number. The tool calculates exactly how many dollars you can deploy (or need to pay back) to reach your target utilization.</p>
             <ul>
-              <li><strong>Positive number</strong> — you can draw this amount from M1 Borrow. Rule 2 will automatically route it to margin paydown first, then invest the remainder.</li>
+              <li><strong>Positive number</strong> — you can draw this amount from M1 Borrow. Rules 2 and 3 will automatically route it to margin paydown first, then invest the remainder.</li>
               <li><strong>Zero</strong> — you are at your target. No action needed. Close the tool.</li>
               <li><strong>Negative number</strong> — you are over-deployed. Pay down this amount through the Borrow tab in M1 to reach your target.</li>
             </ul>
+            <div class="ff-risk-note" style="margin:1.25rem 0;padding:0.9rem 1.1rem;border-left:4px solid #D97A2B;background:rgba(217,122,43,0.08);border-radius:6px;font-size:0.92rem;line-height:1.6;"><strong>Margin risk:</strong> Borrowing against your portfolio magnifies losses as well as gains. If your holdings fall, M1 can raise its requirements and sell your investments without asking you first, and you can lose more than you put in. Interest is charged every month whether or not your dividends cover it. Only borrow what you could repay from other money.</div>
 
             <h3>The Complete Check Sequence</h3>
             <p>On every Money Date, read your results in this exact order:</p>
@@ -959,5 +960,9 @@
 })();
 </script>
 
+
+<footer class="ff-disclaimer" style="max-width:860px;margin:3rem auto 2rem;padding:1.25rem 1.5rem 0;border-top:1px solid rgba(128,128,128,0.25);font-size:0.8rem;line-height:1.6;color:#777;">
+  <p>Foundation Financial provides financial education and tools, not personalized investment advice. All investments involve risk, including potential loss of principal, and borrowing on margin can magnify losses. Past performance does not guarantee future results. Content is for educational purposes only. Consult a licensed financial professional before making investment decisions.</p>
+</footer>
 </body>
 </html>
