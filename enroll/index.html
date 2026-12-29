@@ -316,7 +316,9 @@
       <p class="enroll-eyebrow">Foundation Financial</p>
       <h1>The Blueprint Journey</h1>
       <p class="enroll-hero__sub">A step-by-step system to build real wealth rooted in biblical stewardship and designed for families who are ready to stop surviving and start building.</p>
-      <p class="enroll-hero__price">One-time enrollment: $49.99</p>
+      <!-- MINIMUM PRICE: also in the FAQ below and in netlify/functions/coach-system-prompt.md -->
+      <p class="enroll-hero__price">Pay what you choose, starting at $10</p>
+      <!-- ENROLL LINK: replace with the new pay-what-you-choose Stripe link (3 places on this page) -->
       <a href="https://buy.stripe.com/4gM7sNb261Uf4rV88O1oI03?prefilled_promo_code=FAITHFULSTEWARD" class="btn-enroll">Sign Up</a>
       <p class="enroll-already">Already a member? <a href="/login">Log in to access your courses.</a></p>
     </div>
@@ -339,7 +341,7 @@
             <circle cx="10" cy="10" r="10" fill="#677F71"/>
             <path d="M5.5 10.5L8.5 13.5L14.5 7.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          How to build an income machine using strategic, low-risk investments.
+          How to build an income machine with a disciplined, rules-based approach to income investing.
         </li>
         <li>
           <svg class="enroll-check-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -390,7 +392,8 @@
         </li>
       </ul>
       <div class="enroll-cta-row">
-        <a href="https://buy.stripe.com/4gM7sNb261Uf4rV88O1oI03?prefilled_promo_code=FAITHFULSTEWARD" class="btn-enroll">Sign Up</a>
+        <!-- ENROLL LINK: replace with the new pay-what-you-choose Stripe link (3 places on this page) -->
+      <a href="https://buy.stripe.com/4gM7sNb261Uf4rV88O1oI03?prefilled_promo_code=FAITHFULSTEWARD" class="btn-enroll">Sign Up</a>
         <p class="enroll-already">Already a member? <a href="/login">Log in to access your courses.</a></p>
       </div>
     </div>
@@ -406,7 +409,7 @@
             <circle cx="10" cy="10" r="10" fill="#677F71"/>
             <path d="M5.5 10.5L8.5 13.5L14.5 7.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          31 Lessons across 5 steps.
+          A 6-step Quick Start and 25 lessons across 6 education series, plus guides for the Margin Health Monitor, ETF research and savings.
         </li>
         <li>
           <svg class="enroll-check-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -466,7 +469,7 @@
             <span class="enroll-faq__arrow">&#9662;</span>
           </button>
           <div class="enroll-faq__body">
-            One-time enrollment of $49.99. That's it — no monthly subscription, no hidden fees. You get full access to The Blueprint Journey education site and all current lessons.
+            You choose what to pay, starting at $10, one time. No monthly subscription, no hidden fees. You get full access to The Blueprint Journey education site and all current lessons. If you can't pay anything right now, email <a href="mailto:matt@foundationfinancial.community">matt@foundationfinancial.community</a> and Matt will set up your access.
           </div>
         </li>
 
@@ -537,7 +540,8 @@
   <!-- ── SECTION 6: FINAL CTA ── -->
   <section class="enroll-final">
     <p class="enroll-final__tagline">Strong Foundations Change Everything</p>
-    <a href="https://buy.stripe.com/4gM7sNb261Uf4rV88O1oI03?prefilled_promo_code=FAITHFULSTEWARD" class="btn-enroll">Sign Up</a>
+    <!-- ENROLL LINK: replace with the new pay-what-you-choose Stripe link (3 places on this page) -->
+      <a href="https://buy.stripe.com/4gM7sNb261Uf4rV88O1oI03?prefilled_promo_code=FAITHFULSTEWARD" class="btn-enroll">Sign Up</a>
     <p class="enroll-already">Already a member? <a href="/login">Log in to access your courses.</a></p>
     <p class="enroll-final__footer">Foundation Financial &mdash; Strong Foundations Change Everything</p>
   </section>
@@ -1007,5 +1011,9 @@
 })();
 </script>
 
+
+<footer class="ff-disclaimer" style="max-width:860px;margin:3rem auto 2rem;padding:1.25rem 1.5rem 0;border-top:1px solid rgba(128,128,128,0.25);font-size:0.8rem;line-height:1.6;color:#777;">
+  <p>Foundation Financial provides financial education and tools, not personalized investment advice. All investments involve risk, including potential loss of principal, and borrowing on margin can magnify losses. Past performance does not guarantee future results. Content is for educational purposes only. Consult a licensed financial professional before making investment decisions.</p>
+</footer>
 </body>
 </html>
