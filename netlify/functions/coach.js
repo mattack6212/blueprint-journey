@@ -149,8 +149,13 @@ exports.handler = async (event, context) => {
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 1024,
+        // claude-sonnet-4-5 was retired on Nov 30, 2026, which is why every
+        // Coach reply failed after that date. Sonnet 5.6 always thinks before
+        // answering, so effort stays low for quick chat answers and
+        // max_tokens leaves room for both the thinking and the reply.
+        model: 'claude-sonnet-5-6',
+        max_tokens: 4096,
+        output_config: { effort: 'low' },
         system: SYSTEM_PROMPT,
         messages: messages
       })
@@ -169,6 +174,17 @@ exports.handler = async (event, context) => {
     }
 
     const data = await response.json();
+
+    // The model can decline a request; give the member a friendly answer.
+    if (data.stop_reason === 'refusal') {
+      return {
+        statusCode: 200,
+        headers: CORS_HEADERS,
+        body: JSON.stringify({
+          reply: "I can't help with that one here. For questions about your own situation, a coaching call is the best next step."
+        })
+      };
+    }
 
     // Extract the text content from the response.
     const textBlocks = (data.content || []).filter(b => b.type === 'text');
