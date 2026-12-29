@@ -26,15 +26,17 @@ try {
   console.error('Failed to load coach-system-prompt.md:', err);
 }
 
-// CORS headers — adjust origin to your domain in production.
+// CORS headers — only the site itself may call Coach from a browser.
+const SITE_ORIGIN = process.env.URL || 'https://learn.foundationfinancial.community';
 const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Origin': SITE_ORIGIN,
+  'Vary': 'Origin',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Content-Type': 'application/json'
 };
 
-exports.handler = async (event) => {
+exports.handler = async (event, context) => {
   // Handle CORS preflight.
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 204, headers: CORS_HEADERS, body: '' };
@@ -46,6 +48,19 @@ exports.handler = async (event) => {
       statusCode: 405,
       headers: CORS_HEADERS,
       body: JSON.stringify({ error: 'Method not allowed' })
+    };
+  }
+
+  // Members only. Netlify checks the Identity login token sent in the
+  // Authorization header and fills in clientContext.user when it is valid.
+  const user = context && context.clientContext && context.clientContext.user;
+  if (!user) {
+    return {
+      statusCode: 401,
+      headers: CORS_HEADERS,
+      body: JSON.stringify({
+        error: 'Coach is for Blueprint Journey members. Please log in to chat with Coach.'
+      })
     };
   }
 
@@ -99,14 +114,21 @@ exports.handler = async (event) => {
 
   // Sanity-check message shape and length.
   for (const m of messages) {
-    if (!m.role || !m.content) {
+    if ((m.role !== 'user' && m.role !== 'assistant') || !m.content) {
       return {
         statusCode: 400,
         headers: CORS_HEADERS,
         body: JSON.stringify({ error: 'Each message needs role and content' })
       };
     }
-    if (typeof m.content === 'string' && m.content.length > 4000) {
+    if (typeof m.content !== 'string') {
+      return {
+        statusCode: 400,
+        headers: CORS_HEADERS,
+        body: JSON.stringify({ error: 'Each message must be text' })
+      };
+    }
+    if (m.content.length > 4000) {
       return {
         statusCode: 400,
         headers: CORS_HEADERS,
@@ -127,8 +149,13 @@ exports.handler = async (event) => {
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 1024,
+        // claude-sonnet-4-5 was retired on Nov 30, 2026, which is why every
+        // Coach reply failed after that date. Sonnet 5.6 always thinks before
+        // answering, so effort stays low for quick chat answers and
+        // max_tokens leaves room for both the thinking and the reply.
+        model: 'claude-sonnet-5-6',
+        max_tokens: 4096,
+        output_config: { effort: 'low' },
         system: SYSTEM_PROMPT,
         messages: messages
       })
@@ -147,6 +174,17 @@ exports.handler = async (event) => {
     }
 
     const data = await response.json();
+
+    // The model can decline a request; give the member a friendly answer.
+    if (data.stop_reason === 'refusal') {
+      return {
+        statusCode: 200,
+        headers: CORS_HEADERS,
+        body: JSON.stringify({
+          reply: "I can't help with that one here. For questions about your own situation, a coaching call is the best next step."
+        })
+      };
+    }
 
     // Extract the text content from the response.
     const textBlocks = (data.content || []).filter(b => b.type === 'text');
