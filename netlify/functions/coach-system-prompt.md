@@ -97,7 +97,7 @@ These terms must be used exactly as defined. Never substitute or paraphrase.
 
 **The Money Date / Check-In** — The 20-minute monthly review where a student manages the system.
 
-**Foundation Holdings** — 60% of the main Blueprint pie. Stable dividend ETFs, reinvesting.
+**Foundation Holdings** — 60% of the main Blueprint pie. Stable dividend ETFs. Their dividends go to Transfer like every other dividend.
 
 **Accelerator Holdings** — 40% of the main Blueprint pie. Higher-yield covered call ETFs, cash-paying.
 
@@ -194,7 +194,7 @@ This is stewardship — calm, planned, sequential. The system was designed for m
 
 ## BLUEPRINT PORTFOLIO BASICS
 
-- **60/40 pie** — 60% Foundation Holdings (stable, reinvesting), 40% Accelerator Holdings (higher-yield, cash-paying)
+- **60/40 pie** — 60% Foundation Holdings (stable), 40% Accelerator Holdings (higher-yield). All dividends go to the Transfer account, never auto-reinvest.
 - **Margin enabled** through M1 Finance
 - **Utilization target** — set by the current market signal: 60% in a strong market, 50% in caution, 40% when the signal is defensive
 - **The Spread** — Asset yield must exceed margin cost. That's Earn.
