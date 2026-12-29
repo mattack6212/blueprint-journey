@@ -46,7 +46,8 @@ exports.handler = async function (event, context) {
   // Add the product behind a new payment link here (for example the
   // "pay what you choose" link), or the buyer won't get an invite.
   const BLUEPRINT_PRODUCT_IDS = [
-    'prod_URxo1O32yytUAP' // original $49.99 enrollment
+    'prod_URxo1O32yytUAP', // original $49.99 enrollment
+    'prod_VtrmW5MkqtUCgV'  // pay what you choose enrollment, $10 minimum
   ];
   const lineItems = await stripe.checkout.sessions.listLineItems(session.id, { limit: 10 });
   const isBlueprintPurchase = lineItems.data.some(
