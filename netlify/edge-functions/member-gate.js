@@ -66,6 +66,8 @@ export const config = {
     '/getting-to-2500',
     '/getting-to-2500/*',
     '/start',
-    '/start/*'
+    '/start/*',
+    // Lesson infographics and lesson text that live outside the lesson folders
+    '/images/your-savings/*'
   ]
 };
