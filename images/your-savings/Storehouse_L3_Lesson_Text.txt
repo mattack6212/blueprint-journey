@@ -70,10 +70,10 @@ Inside the Storehouse account, click Create Pie. Add four slices: SGOV at 40%, T
 **Step 2 — Fund the account**
 Transfer in whatever your Working Savings allocation is. Every dollar you deposit will automatically buy the four ETFs in those proportions.
 
-**Step 3 — Set dividends to flow to Transfer (NOT reinvest)**
+**Step 3 — Set dividends to flow to Money In (NOT reinvest)**
 This is the part most courses get wrong. You do not turn on Auto Invest for this account. The dividends from your Working Savings pie do not reinvest into more SGOV and TBIL — they flow out.
 
-In your Storehouse account settings, find the dividend handling option. Choose to **transfer dividends out, not reinvest**. Send them to your **Transfer** cash account in the Earn tab, where Rule 2 uses them to pay down margin and Rule 3 invests the rest.
+In your Storehouse account settings, find the dividend handling option. Choose to **transfer dividends out, not reinvest**. Send them to your **Money In** cash account in the Earn tab.
 
 That is it. The pie is built. The dividends are flowing.
 
