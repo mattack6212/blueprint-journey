@@ -5,6 +5,14 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
 
+  // Only a caller that knows THANK_YOU_SECRET (set in Netlify's environment
+  // variables) may send this email. Without the secret set, nothing is sent.
+  const secret = process.env.THANK_YOU_SECRET;
+  const given = (event.headers || {})["x-thank-you-secret"];
+  if (!secret || given !== secret) {
+    return { statusCode: 401, body: "Unauthorized" };
+  }
+
   let email, firstName;
   try {
     ({ email, firstName } = JSON.parse(event.body));
@@ -12,7 +20,13 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: "Invalid JSON" }) };
   }
 
-  const greeting = firstName ? `Hi ${firstName},` : "Hi there,";
+  if (typeof email !== "string" || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
+    return { statusCode: 400, body: JSON.stringify({ error: "Invalid email" }) };
+  }
+  const safeName = typeof firstName === "string"
+    ? firstName.replace(/[<>&"']/g, "").slice(0, 60).trim()
+    : "";
+  const greeting = safeName ? `Hi ${safeName},` : "Hi there,";
 
   const html = `
 <p>${greeting}</p>

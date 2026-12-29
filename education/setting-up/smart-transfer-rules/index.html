@@ -73,42 +73,47 @@
           <div class="edu-text">
             <h3>What This Lesson Covers</h3>
             <p>Smart Transfer Rules are the automation backbone of The Blueprint. You set them once inside M1 Finance and they tell money where to go automatically. Between Money Dates the system runs without you touching it.</p>
-            <p>This lesson covers Rule 1, Rule 2, dividend routing, and linking your bank with a recurring transfer.</p>
-            <p>Do not start this lesson until all four accounts from Lessons 2 and 3 are open and confirmed.</p>
+            <p>This lesson covers Rule 1, Rule 2, Rule 3, dividend routing, and linking your bank with a recurring transfer.</p>
+            <p>Do not start this lesson until all five accounts from Lessons 2 and 3 are open and confirmed.</p>
 
             <h3>Rule 1 — The Pass-Through</h3>
-            <p>Rule 1 moves money from Income Hub to Sweep the moment it arrives.</p>
-            <blockquote>Source: Income Hub<br>Trigger: When balance is greater than $0<br>Transfer amount: Full balance<br>Destination: Sweep</blockquote>
-            <p>To set it up, navigate to Smart Transfers in M1 Finance and create a new rule with the settings above. The Income Hub is a pass-through — it never holds money. The moment your Monthly Contribution lands, it moves to Sweep automatically.</p>
+            <p>Rule 1 moves money from Money In to Transfer the moment it arrives.</p>
+            <blockquote>Source: Money In<br>Trigger: When balance is greater than $0<br>Transfer amount: Full balance<br>Destination: Transfer</blockquote>
+            <p>To set it up, navigate to Smart Transfers in M1 Finance and create a new rule with the settings above. Money In is a pass-through — it never holds money. The moment your Monthly Contribution lands, it moves to Transfer automatically.</p>
 
-            <h3>Rule 2 — The Engine</h3>
-            <p>Rule 2 is where the system does its real work. When cash arrives in Sweep it fires two actions in sequence.</p>
-            <p>Action 1 — Pay down margin on the Blueprint Portfolio account to your target utilization percentage. Start with 60% as your target in normal market conditions.</p>
-            <p>Action 2 — Invest any remaining cash into the Blueprint Portfolio pie according to your 65/35 allocation. M1 buys your holdings proportionally.</p>
-            <blockquote>Source: Sweep<br>Trigger: When cash is received<br>Action 1: Pay down Blueprint Portfolio margin to 60% utilization<br>Action 2: Invest remainder into Blueprint Portfolio pie indefinitely</blockquote>
-            <p>To set it up, create a second Smart Transfer rule in M1. Add both actions in the order listed — paydown first, invest second.</p>
-            <p>This rule fires every time any cash arrives in Sweep — from your Monthly Contribution flowing through Rule 1, and from every dividend that sweeps in from your Blueprint Portfolio and Safety Buffer. Every dollar that touches Sweep gets put to work.</p>
+            <h3>Rule 2 — The Paydown</h3>
+            <p>Rule 2 is where the system does its real work. When cash arrives in Transfer, it pays down margin on the Blueprint Portfolio account to your target utilization. Set that target by the current market signal: 60% in a strong market, 50% in caution and 40% when the signal is defensive.</p>
+            <blockquote>Source: Transfer<br>Trigger: When cash is received<br>Action: Pay down Blueprint Portfolio margin to your target utilization</blockquote>
+            <div class="ff-risk-note" style="margin:1.25rem 0;padding:0.9rem 1.1rem;border-left:4px solid #D97A2B;background:rgba(217,122,43,0.08);border-radius:6px;font-size:0.92rem;line-height:1.6;"><strong>Margin risk:</strong> Borrowing against your portfolio magnifies losses as well as gains. If your holdings fall, M1 can raise its requirements and sell your investments without asking you first, and you can lose more than you put in. Interest is charged every month whether or not your dividends cover it. Only borrow what you could repay from other money.</div>
+
+            <h3>Rule 3 — The Investment</h3>
+            <p>Rule 3 invests whatever cash is left after the paydown into the Blueprint Portfolio pie according to your 60/40 allocation. M1 buys your holdings proportionally.</p>
+            <blockquote>Source: Transfer<br>Trigger: When cash remains after Rule 2<br>Action: Invest the remainder into the Blueprint Portfolio pie</blockquote>
+            <p>To set them up, create Rule 2 and Rule 3 as Smart Transfer rules in M1, in that order — paydown first, investment second.</p>
+
+            <p>These rules fire every time any cash arrives in Transfer — from your Monthly Contribution flowing through Rule 1, and from every dividend that sweeps in from your Blueprint Portfolio and Storehouse. Every dollar that touches Transfer gets put to work.</p>
 
             <h3>Set Dividend Routing</h3>
-            <p>Now that both rules are in place, set your dividend handling for both investment accounts.</p>
-            <p>Go to your Blueprint Portfolio account settings and find Dividend Handling. Set it to sweep to a cash account and select Sweep as the destination.</p>
-            <p>Repeat for your Safety Buffer account — set its dividends to also route to Sweep.</p>
-            <p>Every dividend from both accounts now feeds Rule 2 automatically. Foundation and Accelerator Holdings pay, the cash hits Sweep, Rule 2 fires, margin gets paid down. This happens throughout the month without any action from you.</p>
+            <p>Now that all three rules are in place, set your dividend handling for both investment accounts.</p>
+            <p>Go to your Blueprint Portfolio account settings and find Dividend Handling. Set it to sweep to a cash account and select Transfer as the destination.</p>
+            <p>Repeat for your Storehouse account — set its dividends to also route to Transfer.</p>
+            <p>Every dividend from both accounts now feeds Rules 2 and 3 automatically. Foundation and Accelerator Holdings pay, the cash hits Transfer, Rule 2 pays down margin and Rule 3 invests the rest. This happens throughout the month without any action from you.</p>
 
             <h3>Link Your Bank and Set a Recurring Transfer</h3>
             <p>If you have not already linked your external bank account, go to Move Money &rarr; Add External Account. Connect your checking account via Plaid for instant verification, or enter your routing and account numbers for micro-deposit verification.</p>
-            <p>Once linked, set up a recurring monthly transfer from your bank to the Income Hub. Set the amount to your Monthly Commitment and pick a consistent date that aligns with your pay schedule.</p>
+            <p>Once linked, set up a recurring monthly transfer from your bank to Money In. Set the amount to your Monthly Commitment and pick a consistent date that aligns with your pay schedule.</p>
             <p>The consistency matters more than the amount. Your Monthly Commitment flowing in on the same date every month is what keeps the base growing.</p>
 
             <h3>Your Full System Checklist</h3>
             <p>Before your first Money Date, confirm every item below:</p>
             <ul>
-              <li>Rule 1 active — Income Hub &rarr; Sweep when balance > $0</li>
-              <li>Rule 2 active — Sweep &rarr; margin paydown &rarr; Blueprint pie</li>
-              <li>Blueprint Portfolio dividends routing to Sweep</li>
-              <li>Safety Buffer dividends routing to Sweep</li>
+              <li>Rule 1 active — Money In &rarr; Transfer when balance > $0</li>
+              <li>Rule 2 active — Transfer &rarr; margin paydown</li>
+              <li>Rule 3 active — Transfer &rarr; Blueprint pie</li>
+              <li>Blueprint Portfolio dividends routing to Transfer</li>
+              <li>Storehouse dividends routing to Transfer</li>
               <li>External bank linked and verified</li>
-              <li>Recurring monthly transfer set — Monthly Commitment to Income Hub</li>
+              <li>Recurring monthly transfer set — Monthly Commitment to Money In</li>
             </ul>
 
             <h3>The System Is Live</h3>
@@ -119,7 +124,7 @@
 
         <div class="edu-takeaway">
           <h4>Key Takeaway</h4>
-          <p>Two Smart Transfer Rules automate your entire system. Rule 1 passes money from Income Hub to Sweep. Rule 2 uses Sweep cash to pay down margin and invest into your Blueprint pie. Set dividend routing from both investment accounts to Sweep and your recurring monthly transfer to Income Hub. The system runs itself between Money Dates.</p>
+          <p>Three Smart Transfer Rules automate your entire system. Rule 1 passes money from Money In to Transfer. Rule 2 uses Transfer cash to pay down margin. Rule 3 invests the rest into your Blueprint pie. Set dividend routing from both investment accounts to Transfer and your recurring monthly transfer to Money In. The system runs itself between Money Dates.</p>
         </div>
       </div>
     </section>
@@ -573,5 +578,9 @@
 })();
 </script>
 
+
+<footer class="ff-disclaimer" style="max-width:860px;margin:3rem auto 2rem;padding:1.25rem 1.5rem 0;border-top:1px solid rgba(128,128,128,0.25);font-size:0.8rem;line-height:1.6;color:#777;">
+  <p>Foundation Financial provides financial education and tools, not personalized investment advice. All investments involve risk, including potential loss of principal, and borrowing on margin can magnify losses. Past performance does not guarantee future results. Content is for educational purposes only. Consult a licensed financial professional before making investment decisions.</p>
+</footer>
 </body>
 </html>

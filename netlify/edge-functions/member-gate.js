@@ -66,6 +66,7 @@ export const config = {
     '/getting-to-2500',
     '/getting-to-2500/*',
     '/start',
-    '/start/*'
+    '/start/*',
+    '/images/your-savings/*'
   ]
 };
