@@ -16,11 +16,8 @@ export default async () =>
 
 export const config = {
   path: [
-    '/netlify',
     '/netlify/*',
-    '/netlify.toml',
     '/package.json',
-    '/package-lock.json',
-    '/.gitignore'
+    '/package-lock.json'
   ]
 };
