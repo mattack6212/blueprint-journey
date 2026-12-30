@@ -70,17 +70,17 @@ Inside the Storehouse account, click Create Pie. Add four slices: SGOV at 40%, T
 **Step 2 — Fund the account**
 Transfer in whatever your Working Savings allocation is. Every dollar you deposit will automatically buy the four ETFs in those proportions.
 
-**Step 3 — Set dividends to flow to Money In (NOT reinvest)**
+**Step 3 — Set dividends to flow to Transfer (NOT reinvest)**
 This is the part most courses get wrong. You do not turn on Auto Invest for this account. The dividends from your Working Savings pie do not reinvest into more SGOV and TBIL — they flow out.
 
-In your Storehouse account settings, find the dividend handling option. Choose to **transfer dividends out, not reinvest**. Send them to your **Money In** cash account in the Earn tab.
+In your Storehouse account settings, find the dividend handling option. Choose to **transfer dividends out, not reinvest**. Send them to your **Transfer** cash account in the Earn tab.
 
 That is it. The pie is built. The dividends are flowing.
 
 
 **How the Dividends Plug Into the System**
 
-Every month, your Storehouse pays dividends from SGOV, TBIL, ICSH, and NEAR. Those dividends land in Money In. From there, the Smart Transfer Rules you set up in **Setting Up · Lesson 4** route them through Transfer and on to pay down margin on your Blueprint Portfolio.
+Every month, your Storehouse pays dividends from SGOV, TBIL, ICSH, and NEAR. Those dividends land in Transfer. From there, the Smart Transfer Rules you set up in **Setting Up · Lesson 4** use them to pay down margin on your Blueprint Portfolio, and invest anything left over.
 
 This is the elegance of the system. Your Working Savings is doing two jobs at the same time:
 

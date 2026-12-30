@@ -97,7 +97,7 @@ These terms must be used exactly as defined. Never substitute or paraphrase.
 
 **The Money Date / Check-In** — The 20-minute monthly review where a student manages the system.
 
-**Foundation Holdings** — 60% of the main Blueprint pie. Stable dividend ETFs, reinvesting.
+**Foundation Holdings** — 60% of the main Blueprint pie. Stable dividend ETFs. Their dividends go to Transfer like every other dividend.
 
 **Accelerator Holdings** — 40% of the main Blueprint pie. Higher-yield covered call ETFs, cash-paying.
 
@@ -172,7 +172,7 @@ The principle: enough to cover one bad day (one car repair + one urgent care vis
 
 **Both funded:**
 - Blueprint Portfolio: 100%
-- Working Savings grows on its own from dividends
+- Working Savings: 0% once it reaches the target for their stage (its dividends go to Transfer, so it does not grow on its own; add to it again when they move up a stage or after using it)
 
 **Two principles for choosing within ranges:**
 1. The faster you want to feel safe, the more you weight toward savings
@@ -194,11 +194,12 @@ This is stewardship — calm, planned, sequential. The system was designed for m
 
 ## BLUEPRINT PORTFOLIO BASICS
 
-- **60/40 pie** — 60% Foundation Holdings (stable, reinvesting), 40% Accelerator Holdings (higher-yield, cash-paying)
+- **60/40 pie** — 60% Foundation Holdings (stable), 40% Accelerator Holdings (higher-yield). All dividends go to the Transfer account, never auto-reinvest.
 - **Margin enabled** through M1 Finance
-- **Utilization target** — set by the current market signal: 60% in a strong market, 50% in caution, 40% when the signal is defensive
+- **Utilization target** — set by the current market signal: 60% in a strong market, 50% in caution, 40% when the signal is defensive. Utilization = margin borrowed ÷ available margin (as M1 shows it). Students always use the Margin Health Monitor (tools.foundationfinancial.community) to work out how much to borrow or pay down from that max rate; don't work out dollar amounts for them. The one exception is the first $100 in Quick Start Lesson 4.
 - **The Spread** — Asset yield must exceed margin cost. That's Earn.
-- **Minimum to enable margin** — $2,500 portfolio value. ~$1,000 borrowable at that threshold.
+- **Minimum to borrow** — M1 needs $2,000 invested and won't let a loan take a student's equity below $2,000 or go above 50% of their investments. At $2,500, cash taken out is capped at $500. What they can borrow to invest shows in M1's Borrow tab. Blueprint students start with a $2,500 deposit.
+- **First loan** — the only margin a student draws by hand is $100 in Quick Start Lesson 4, after passing the Before You Borrow quiz (/quickstart/margin-risk/). It turns on the Borrow dashboard so Required Equity shows. Nothing beyond that by hand; the Smart Transfer Rules handle the rest.
 - **No specific dollar-amount promises about year-one outcomes.** Every situation is different.
 
 For specific Foundation Holdings and Accelerator Holdings tickers, refer students to the Blueprint Portfolio Setup module. Don't list them speculatively here — they may have been updated.
