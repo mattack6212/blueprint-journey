@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Before You Borrow — Blueprint Journey</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/education.css">
+  <link rel="stylesheet" href="/css/quickstart.css">
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="/dashboard.html" class="top-nav__logo">Foundation <span>Financial</span></a>
+    <div class="top-nav__menu">
+      <a href="/dashboard.html" class="top-nav__link">Dashboard</a>
+      <a href="/quickstart/" class="top-nav__link">Quick Start</a>
+      <span class="top-nav__user" id="user-display"></span>
+      <button class="top-nav__logout" onclick="handleLogout()">Log Out</button>
+    </div>
+  </nav>
+
+  <div class="edu">
+
+    <header class="edu-hero">
+      <div class="edu-hero__inner">
+        <p class="edu-hero__badge">Quick Start</p>
+        <h1>Before You <span>Borrow</span></h1>
+        <p class="edu-hero__sub">Read this and take the five-question quiz before Lesson 4</p>
+      </div>
+    </header>
+
+    <section class="edu-lesson" id="lesson-1">
+      <div class="edu-container">
+        <div class="edu-lesson__header">
+          <span class="edu-lesson__number">!</span>
+          <div>
+            <p class="edu-label">Margin Risk</p>
+            <h2>Margin Calls and Market Drops</h2>
+          </div>
+        </div>
+
+        <div class="edu-block">
+          <p class="edu-block__title">Lesson Text</p>
+          <div class="edu-text">
+            <h3>What You&rsquo;ll Learn</h3>
+            <p>Lesson 4 has you borrow your first $100. Before you do, you need to know what borrowing does to your account when the market falls, what a margin call is, and what M1 can do if one comes. This page takes about ten minutes.</p>
+
+            <h3>What You Own and What You Owe</h3>
+            <p>Your equity is what your portfolio is worth minus what you owe on margin. When prices go up, your equity grows faster than the portfolio does. When prices go down, it shrinks faster, because the loan stays the same size. The market doesn&rsquo;t care that part of your portfolio was bought with borrowed money. You owe every dollar back, plus interest.</p>
+
+            <h3>The Floor: Maintenance Requirements</h3>
+            <p>M1 requires your equity to stay above a minimum, called the maintenance requirement. The industry floor set by FINRA is 25% of what your holdings are worth. M1 can set a higher requirement on holdings it sees as more volatile, and M1 or its clearing firm can raise requirements on a holding at any time. Your Required Equity in the Borrow tab is the total of those minimums for everything you hold, so it can be higher than 25% of your portfolio.</p>
+            <p>Two more M1 rules matter. You need at least $2,000 invested to borrow at all, and you can&rsquo;t borrow an amount that would take your equity below $2,000.</p>
+
+            <h3>What a Margin Call Is</h3>
+            <p>If your equity falls below the requirement, M1 issues a margin call. That is a demand to bring your equity back up, by depositing cash or selling holdings. M1 generally gives you 3 business days. If you don&rsquo;t act in time, M1 may sell your investments without more notice, and it can sell sooner if it decides your positions carry too much risk. You don&rsquo;t choose what gets sold or when, and the sale can lock in a loss at the worst moment.</p>
+
+            <h3>What a Big Market Drop Does</h3>
+            <p>Say you invest $20,000 of your own money and borrow $12,000, so your portfolio is worth $32,000. Here is what different drops do:</p>
+            <div style="overflow-x:auto;">
+            <table class="ff-risk-table">
+              <thead><tr><th>Market drop</th><th>Portfolio</th><th>You owe</th><th>Your equity</th><th>Your money lost</th><th>Status</th></tr></thead>
+              <tbody>
+<tr><td>None</td><td>$32,000</td><td>$12,000</td><td>$20,000</td><td>0%</td><td>Safe</td></tr>
+<tr><td>10%</td><td>$28,800</td><td>$12,000</td><td>$16,800</td><td>16%</td><td>Safe</td></tr>
+<tr><td>20%</td><td>$25,600</td><td>$12,000</td><td>$13,600</td><td>32%</td><td>Safe</td></tr>
+<tr><td>30%</td><td>$22,400</td><td>$12,000</td><td>$10,400</td><td>48%</td><td>Safe at 25%</td></tr>
+<tr><td>40%</td><td>$19,200</td><td>$12,000</td><td>$7,200</td><td>64%</td><td>Margin call if your holdings average 40% or more</td></tr>
+<tr><td>50%</td><td>$16,000</td><td>$12,000</td><td>$4,000</td><td>80%</td><td>Margin call at 25%</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <p>Without borrowing, a 30% drop costs you 30%. With this loan, the same drop costs you 48% of your own money. At a 25% requirement, a margin call comes once the portfolio falls by half. If your holdings carry higher requirements, as many income funds do, it comes sooner: at a 40% average requirement, a 37.5% drop is enough.</p>
+            <p>Drops like these have happened. The S&amp;P 500 fell by about a third in a few weeks in early 2020, and by more than half from late 2007 to early 2009. Many income funds fell as much or more.</p>
+
+            <h3>Calls Can Come Without a Crash</h3>
+            <ul>
+              <li><strong>Higher requirements:</strong> M1 can raise the requirement on a holding you own.</li>
+              <li><strong>Your own changes:</strong> moving money into holdings with higher requirements raises your Required Equity.</li>
+              <li><strong>Interest:</strong> interest is charged every month and adds to what you owe if nothing pays it.</li>
+              <li><strong>Payout cuts:</strong> income funds can cut payouts in the same stretch that prices fall. That doesn&rsquo;t trigger a call by itself, but it slows your margin paydown when you need it most.</li>
+            </ul>
+
+            <h3>How the Blueprint Guardrails Help</h3>
+            <p>The guardrails are there to keep you far from the floor. They lower the risk. They don&rsquo;t remove it.</p>
+            <ul>
+              <li><strong>Check Market Drop Before Margin Call first</strong> on every Money Date. Below 20%, reduce margin right away, whatever the other numbers say.</li>
+              <li><strong>Set utilization by the market signal:</strong> 60% in a strong market, 50% in caution and 40% when the signal is defensive.</li>
+              <li><strong>Keep your Storehouse funded</strong> so you have cash to meet a call without selling at the bottom.</li>
+              <li><strong>Remember that holdings can fall together.</strong> Foundation Holdings usually move less than the stock market, but in a crisis assets that normally move differently can drop at the same time.</li>
+            </ul>
+
+            <h3>Before You Borrow Your First $100</h3>
+            <ul>
+              <li>Borrow only what you could repay from other money.</li>
+              <li>Know where to find Required Equity: Borrow tab, View Holdings, top right.</li>
+              <li>Decide now how you&rsquo;d meet a margin call: cash from your Storehouse, or which holdings you&rsquo;d sell first.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="edu-block" id="quiz">
+          <p class="edu-block__title">Quiz: Five Questions</p>
+          <form class="ff-quiz" id="ff-quiz" onsubmit="return false;">
+        <fieldset class="ff-quiz__q" data-answer="1">
+          <legend>1. Your portfolio drops 20%. What happens to your margin loan?</legend>
+          <label class="ff-quiz__opt"><input type="radio" name="q0" value="0"> It shrinks by 20%</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q0" value="1"> It stays the same</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q0" value="2"> M1 forgives part of it</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q0" value="3"> Your dividends pay it off right away</label>
+          <p class="ff-quiz__why" hidden>The loan is a fixed dollar amount. Prices falling only shrinks what you own, so all of the loss comes out of your equity.</p>
+        </fieldset>
+        <fieldset class="ff-quiz__q" data-answer="1">
+          <legend>2. You invest $20,000 of your own money and borrow $12,000. The portfolio drops 30%. About how much of your own money is gone?</legend>
+          <label class="ff-quiz__opt"><input type="radio" name="q1" value="0"> 30%</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q1" value="1"> 48%</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q1" value="2"> 12%</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q1" value="3"> None until you sell</label>
+          <p class="ff-quiz__why" hidden>$32,000 becomes $22,400. You still owe $12,000, so your equity is $10,400. That is $9,600 of your $20,000, or 48%.</p>
+        </fieldset>
+        <fieldset class="ff-quiz__q" data-answer="1">
+          <legend>3. Your equity falls below M1&rsquo;s maintenance requirement. What can M1 do?</legend>
+          <label class="ff-quiz__opt"><input type="radio" name="q2" value="0"> Wait until the market recovers</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q2" value="1"> Ask you to deposit cash or sell, and sell your holdings if you don&rsquo;t act in time, even without more notice</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q2" value="2"> Only send you a warning email</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q2" value="3"> Lower your interest rate</label>
+          <p class="ff-quiz__why" hidden>That is a margin call. M1 generally gives 3 business days, but it can sell sooner if it decides your positions carry too much risk, and you don&rsquo;t pick what it sells.</p>
+        </fieldset>
+        <fieldset class="ff-quiz__q" data-answer="0">
+          <legend>4. Which of these can cause a margin call even when prices don&rsquo;t fall?</legend>
+          <label class="ff-quiz__opt"><input type="radio" name="q3" value="0"> M1 raises the maintenance requirement on a holding you own</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q3" value="1"> A dividend lands in Transfer</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q3" value="2"> Your Money Date arrives</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q3" value="3"> You turn on Smart Transfer Rules</label>
+          <p class="ff-quiz__why" hidden>M1 or its clearing firm can raise requirements on a holding. Moving into holdings with higher requirements, and interest added to your loan, can do the same.</p>
+        </fieldset>
+        <fieldset class="ff-quiz__q" data-answer="2">
+          <legend>5. On your Money Date, the Margin Health Monitor shows Market Drop Before Margin Call at 15%. What does the Blueprint say to do?</legend>
+          <label class="ff-quiz__opt"><input type="radio" name="q4" value="0"> Borrow more while prices are low</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q4" value="1"> Nothing, and check again next month</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q4" value="2"> Reduce your margin now, whatever the other numbers say</label>
+          <label class="ff-quiz__opt"><input type="radio" name="q4" value="3"> Move money into Accelerator Holdings</label>
+          <p class="ff-quiz__why" hidden>Below 20% is the override rule. Pay margin down first, then look at everything else.</p>
+        </fieldset>
+            <button type="button" class="btn btn-primary" id="ff-quiz-check">Check my answers</button>
+            <p class="ff-quiz__result" id="ff-quiz-result" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="edu-takeaway">
+          <h4>Key Takeaway</h4>
+          <p>Borrowing makes losses bigger, because the loan stays the same when prices fall. If your equity drops below M1&rsquo;s requirement, M1 can sell your holdings for you. The Blueprint guardrails keep you far from that line, but they can&rsquo;t promise you&rsquo;ll never reach it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 3rem 2rem; background-color: var(--edu-inkwell); text-align: center;">
+      <div style="max-width: 560px; margin: 0 auto; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/quickstart/#lesson-3" class="btn btn-outline" style="border-color: #677F71; color: #677F71;">&larr; Back to Quick Start</a>
+        <a href="/quickstart/#lesson-4" class="btn btn-primary">Next: Lesson 4 &rarr;</a>
+      </div>
+    </section>
+
+  </div>
+
+  <style>
+    .ff-risk-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0; }
+    .ff-risk-table th, .ff-risk-table td { border-bottom:1px solid rgba(128,128,128,0.25); padding:0.5rem 0.6rem; text-align:left; }
+    .ff-risk-table th { font-weight:600; }
+    .ff-quiz__q { border:1px solid rgba(128,128,128,0.25); border-radius:8px; padding:1rem 1.25rem; margin:0 0 1rem; }
+    .ff-quiz__q legend { font-weight:600; padding:0 0.25rem; }
+    .ff-quiz__opt { display:block; margin:0.4rem 0; cursor:pointer; }
+    .ff-quiz__q.is-right { border-color:#677F71; }
+    .ff-quiz__q.is-wrong { border-color:#D85D23; }
+    .ff-quiz__why { margin:0.6rem 0 0; font-size:0.9rem; }
+    .ff-quiz__result { font-weight:600; margin-top:1rem; }
+  </style>
+  <script>
+    document.getElementById('ff-quiz-check').addEventListener('click', function () {
+      var qs = document.querySelectorAll('.ff-quiz__q'); var right = 0;
+      qs.forEach(function (q, i) {
+        var pick = q.querySelector('input:checked');
+        var ok = pick && pick.value === q.dataset.answer;
+        if (ok) right++;
+        q.classList.toggle('is-right', !!ok); q.classList.toggle('is-wrong', !ok);
+        q.querySelector('.ff-quiz__why').hidden = false;
+      });
+      document.getElementById('ff-quiz-result').textContent = right === qs.length
+        ? 'All 5 right. You are ready for Lesson 4.'
+        : right + ' of 5 right. Read the notes under each question, then try again before you borrow.';
+    });
+  </script>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/lightbox.js"></script>
+
+<!-- Coach Widget -->
+<!--
+  Coach — Foundation Financial Chat Widget
+  Floating chat bubble for the bottom-right of every page.
+
+  Paste this snippet into your site footer / global include.
+  No dependencies. Vanilla JS. Brand colors built in.
+
+  Calls the Netlify function at /.netlify/functions/coach
+-->
+
+<style>
+  /* Coach widget styles — scoped to .ff-coach-* classes */
+
+  .ff-coach-bubble {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #D85D23; /* Copper Foundry */
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(26, 23, 24, 0.25);
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ff-coach-bubble:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(26, 23, 24, 0.35);
+  }
+
+  .ff-coach-bubble.ff-coach-hidden {
+    display: none;
+  }
+
+  .ff-coach-panel {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 580px;
+    max-height: calc(100vh - 48px);
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(26, 23, 24, 0.25);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: Georgia, serif;
+  }
+
+  .ff-coach-panel.ff-coach-open {
+    display: flex;
+  }
+
+  .ff-coach-header {
+    background: #1A1718; /* Inkwell */
+    color: #FFFFFF;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ff-coach-header-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ff-coach-header-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .ff-coach-header-subtitle {
+    font-size: 12px;
+    color: #E0D6C7; /* Ivory */
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  .ff-coach-close {
+    background: none;
+    border: none;
+    color: #E0D6C7;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+  }
+
+  .ff-coach-close:hover {
+    color: #FFFFFF;
+  }
+
+  .ff-coach-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ff-coach-message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+
+  .ff-coach-message-coach {
+    background: #E0D6C7; /* Ivory */
+    color: #1A1718;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+  }
+
+  .ff-coach-message-user {
+    background: #677F71; /* Evergreen */
+    color: #FFFFFF;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+  }
+
+  .ff-coach-message a {
+    color: #D85D23;
+    font-weight: bold;
+  }
+
+  .ff-coach-message-user a {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  .ff-coach-message strong {
+    font-weight: bold;
+  }
+
+  .ff-coach-message em {
+    font-style: italic;
+  }
+
+  .ff-coach-typing {
+    align-self: flex-start;
+    color: #677F71;
+    font-style: italic;
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  .ff-coach-input-area {
+    border-top: 1px solid #E0D6C7;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .ff-coach-input {
+    flex: 1;
+    border: 1px solid #E0D6C7;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+    min-height: 40px;
+    max-height: 120px;
+    outline: none;
+    color: #1A1718;
+  }
+
+  .ff-coach-input:focus {
+    border-color: #D85D23;
+  }
+
+  .ff-coach-send {
+    background: #D85D23;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+
+  .ff-coach-send:hover:not(:disabled) {
+    background: #c25320;
+  }
+
+  .ff-coach-send:disabled {
+    background: #E0D6C7;
+    color: #677F71;
+    cursor: not-allowed;
+  }
+
+  .ff-coach-disclaimer {
+    font-size: 10px;
+    color: #677F71;
+    text-align: center;
+    padding: 6px 14px 10px;
+    background: #FFFFFF;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 480px) {
+    .ff-coach-panel {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      bottom: 0;
+      right: 0;
+      border-radius: 0;
+    }
+
+    .ff-coach-bubble {
+      bottom: 16px;
+      right: 16px;
+    }
+  }
+</style>
+
+<button class="ff-coach-bubble" id="ff-coach-bubble" aria-label="Open Coach chat">
+  C
+</button>
+
+<div class="ff-coach-panel" id="ff-coach-panel" role="dialog" aria-label="Coach chat">
+  <div class="ff-coach-header">
+    <div class="ff-coach-header-text">
+      <span class="ff-coach-header-title">Coach</span>
+      <span class="ff-coach-header-subtitle">Your guide to The Blueprint</span>
+    </div>
+    <button class="ff-coach-close" id="ff-coach-close" aria-label="Close chat">&times;</button>
+  </div>
+
+  <div class="ff-coach-messages" id="ff-coach-messages"></div>
+
+  <div class="ff-coach-input-area">
+    <textarea
+      class="ff-coach-input"
+      id="ff-coach-input"
+      placeholder="Ask Coach a question..."
+      rows="1"
+    ></textarea>
+    <button class="ff-coach-send" id="ff-coach-send">SEND</button>
+  </div>
+
+  <div class="ff-coach-disclaimer">
+    Coach is educational, not financial advice. For personalized guidance, schedule a coaching call.
+  </div>
+</div>
+
+<script>
+(function() {
+  // ============================================================
+  // Coach Chat Widget Logic
+  // ============================================================
+
+  const bubble = document.getElementById('ff-coach-bubble');
+  const panel = document.getElementById('ff-coach-panel');
+  const closeBtn = document.getElementById('ff-coach-close');
+  const messagesEl = document.getElementById('ff-coach-messages');
+  const input = document.getElementById('ff-coach-input');
+  const sendBtn = document.getElementById('ff-coach-send');
+
+  // Conversation history sent to the API on each turn.
+  const conversation = [];
+
+  // ----- Open / close -----
+  bubble.addEventListener('click', () => {
+    panel.classList.add('ff-coach-open');
+    bubble.classList.add('ff-coach-hidden');
+    if (conversation.length === 0) {
+      addCoachMessage("Hi, I'm Coach — your guide to The Blueprint and Foundation Financial. I'm here to help you understand the system and answer questions about what we teach. What can I help with today?");
+    }
+    input.focus();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    panel.classList.remove('ff-coach-open');
+    bubble.classList.remove('ff-coach-hidden');
+  });
+
+  // ----- Auto-resize textarea -----
+  input.addEventListener('input', () => {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+  });
+
+  // ----- Submit on Enter (Shift+Enter = newline) -----
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  sendBtn.addEventListener('click', sendMessage);
+
+  // ----- Send a message -----
+  async function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    addUserMessage(text);
+    conversation.push({ role: 'user', content: text });
+    input.value = '';
+    input.style.height = 'auto';
+    setSending(true);
+
+    const typingEl = showTyping();
+
+    try {
+      // Send the member's login token; Coach only answers logged-in members.
+      const ffUser = (window.netlifyIdentity && window.netlifyIdentity.currentUser()) || null;
+      const ffToken = ffUser ? await ffUser.jwt().catch(() => null) : null;
+      const ffHeaders = { 'Content-Type': 'application/json' };
+      if (ffToken) ffHeaders.Authorization = 'Bearer ' + ffToken;
+      const response = await fetch('/.netlify/functions/coach', {
+        method: 'POST',
+        headers: ffHeaders,
+        body: JSON.stringify({ messages: conversation })
+      });
+
+      typingEl.remove();
+
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => ({}));
+        addCoachMessage(errBody.error || "Coach is having trouble right now. Please try again in a moment.");
+        // Roll back the user message from history so retry works clean.
+        conversation.pop();
+        return;
+      }
+
+      const data = await response.json();
+      const reply = data.reply || "Coach did not return a response. Please try again.";
+      conversation.push({ role: 'assistant', content: reply });
+      addCoachMessage(reply);
+    } catch (err) {
+      typingEl.remove();
+      addCoachMessage("Coach can't reach the server right now. Please check your connection and try again.");
+      conversation.pop();
+    } finally {
+      setSending(false);
+    }
+  }
+
+  // ----- UI helpers -----
+  function setSending(isSending) {
+    sendBtn.disabled = isSending;
+    sendBtn.textContent = isSending ? '...' : 'SEND';
+    input.disabled = isSending;
+  }
+
+  function addUserMessage(text) {
+    const el = document.createElement('div');
+    el.className = 'ff-coach-message ff-coach-message-user';
+    el.textContent = text;
+    messagesEl.appendChild(el);
+    scrollToBottom();
+  }
+
+  function addCoachMessage(text) {
+    const el = document.createElement('div');
+    el.className = 'ff-coach-message ff-coach-message-coach';
+    el.innerHTML = renderMarkdown(text);
+    messagesEl.appendChild(el);
+    scrollToBottom();
+  }
+
+  function showTyping() {
+    const el = document.createElement('div');
+    el.className = 'ff-coach-typing';
+    el.textContent = 'Coach is thinking...';
+    messagesEl.appendChild(el);
+    scrollToBottom();
+    return el;
+  }
+
+  function scrollToBottom() {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  // ----- Lightweight markdown renderer -----
+  // Handles **bold**, *italic*, [text](url), and line breaks.
+  // Escapes HTML first to prevent injection.
+  function renderMarkdown(text) {
+    const escaped = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    return escaped
+      // Bold **text**
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      // Italic *text*
+      .replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>')
+      // Links [text](url) — only http/https
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      // Bare URLs (http/https)
+      .replace(/(?<!["'>=])(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      // Newlines
+      .replace(/\n/g, '<br>');
+  }
+})();
+</script>
+
+
+<footer class="ff-disclaimer" style="max-width:860px;margin:3rem auto 2rem;padding:1.25rem 1.5rem 0;border-top:1px solid rgba(128,128,128,0.25);font-size:0.8rem;line-height:1.6;color:#777;">
+  <p>Foundation Financial provides financial education and tools, not personalized investment advice. All investments involve risk, including potential loss of principal, and borrowing on margin can magnify losses. Past performance does not guarantee future results. Content is for educational purposes only. Consult a licensed financial professional before making investment decisions.</p>
+</footer>
+</body>
+</html>
