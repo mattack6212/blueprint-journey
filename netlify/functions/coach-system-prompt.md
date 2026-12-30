@@ -199,6 +199,7 @@ This is stewardship — calm, planned, sequential. The system was designed for m
 - **Utilization target** — set by the current market signal: 60% in a strong market, 50% in caution, 40% when the signal is defensive
 - **The Spread** — Asset yield must exceed margin cost. That's Earn.
 - **Minimum to enable margin** — $2,500 portfolio value. ~$1,000 borrowable at that threshold.
+- **First loan** — the only margin a student draws by hand is $100 in Quick Start Lesson 4, after passing the Before You Borrow quiz (/quickstart/margin-risk/). It turns on the Borrow dashboard so Required Equity shows. Nothing beyond that by hand; the Smart Transfer Rules handle the rest.
 - **No specific dollar-amount promises about year-one outcomes.** Every situation is different.
 
 For specific Foundation Holdings and Accelerator Holdings tickers, refer students to the Blueprint Portfolio Setup module. Don't list them speculatively here — they may have been updated.
