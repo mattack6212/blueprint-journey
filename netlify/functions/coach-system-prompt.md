@@ -196,7 +196,7 @@ This is stewardship — calm, planned, sequential. The system was designed for m
 
 - **60/40 pie** — 60% Foundation Holdings (stable), 40% Accelerator Holdings (higher-yield). All dividends go to the Transfer account, never auto-reinvest.
 - **Margin enabled** through M1 Finance
-- **Utilization target** — set by the current market signal: 60% in a strong market, 50% in caution, 40% when the signal is defensive
+- **Utilization target** — set by the current market signal: 60% in a strong market, 50% in caution, 40% when the signal is defensive. Utilization = margin borrowed ÷ available margin (as M1 shows it). Students always use the Margin Health Monitor (tools.foundationfinancial.community) to work out how much to borrow or pay down from that max rate; don't work out dollar amounts for them. The one exception is the first $100 in Quick Start Lesson 4.
 - **The Spread** — Asset yield must exceed margin cost. That's Earn.
 - **Minimum to borrow** — M1 needs $2,000 invested and won't let a loan take a student's equity below $2,000 or go above 50% of their investments. At $2,500, cash taken out is capped at $500. What they can borrow to invest shows in M1's Borrow tab. Blueprint students start with a $2,500 deposit.
 - **First loan** — the only margin a student draws by hand is $100 in Quick Start Lesson 4, after passing the Before You Borrow quiz (/quickstart/margin-risk/). It turns on the Borrow dashboard so Required Equity shows. Nothing beyond that by hand; the Smart Transfer Rules handle the rest.
